@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: najbair-webhooks
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: ALKISWAH_WEBHOOK_SECRET
+        sync: false
