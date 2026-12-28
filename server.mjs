@@ -23,3 +23,7 @@ http.createServer((req,res)=>{
     res.writeHead(200,{'Content-Type':'application/json'}); res.end('{"received":true}');
   });
 }).listen(process.env.PORT||3000,()=>console.log('Najbair webhook server listening'));
+
+// Keep Render free service awake: touch own health page every 5 minutes.
+const selfUrl = process.env.RENDER_EXTERNAL_URL || 'https://najbair-webhooks.onrender.com';
+setInterval(() => { fetch(selfUrl + '/health').catch(() => {}); }, 5 * 60 * 1000);
