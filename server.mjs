@@ -10,6 +10,7 @@ function valid(raw, header) {
   return p.v1?.length === exp.length && crypto.timingSafeEqual(Buffer.from(p.v1,'hex'), Buffer.from(exp,'hex'));
 }
 http.createServer((req,res)=>{
+  if (req.url === '/') { res.writeHead(200,{'Content-Type':'text/plain'}); return res.end('Najbair webhook server is live. Webhook: POST /webhooks/alkiswah'); }
   if (req.url === '/health') { res.writeHead(200,{'Content-Type':'application/json'}); return res.end('{"ok":true,"service":"najbair-webhooks"}'); }
   if (req.method !== 'POST' || req.url !== '/webhooks/alkiswah') { res.writeHead(404); return res.end('not found'); }
   let raw=''; req.on('data',c=>raw+=c); req.on('end',()=>{
